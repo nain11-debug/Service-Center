@@ -1,0 +1,95 @@
+:root { color-scheme: light; --ink:#17233a; --muted:#64748b; --line:#dde5ef; --green:#176b70; --gold:#ffc43d; --canvas:#f4f7fb; }
+html:not(.partner-authorized) body { display:none; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--canvas); font-family:Inter,Segoe UI,Arial,sans-serif; }
+button,input { font:inherit; }
+.shell { display:grid; grid-template-columns:240px 1fr; min-height:100vh; }
+aside { background:#fff; border-right:1px solid var(--line); padding:26px 18px; }
+.brand { display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:800; text-decoration:none; }
+.brand img { width:38px; height:38px; object-fit:contain; }
+nav { display:grid; gap:7px; margin-top:38px; }
+nav a { padding:11px 12px; color:var(--muted); text-decoration:none; border-radius:9px; font-size:13px; font-weight:700; }
+nav a.active { color:#fff; background:var(--green); }
+main { min-width:0; padding:28px 36px 50px; }
+.topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+h1 { margin:0; font-size:28px; }
+.subtitle { margin:5px 0 0; color:var(--muted); font-size:13px; }
+.actions { display:flex; gap:8px; flex-wrap:wrap; }
+.action { padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); font-weight:750; cursor:pointer; }
+.action.primary { color:#17233a; background:var(--gold); border-color:#eab32f; }
+.action.logout { color:#b42318; border-color:#f3c6c1; background:#fff7f6; }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:26px 0 18px; }
+.stat { padding:17px; background:#fff; border:1px solid var(--line); border-radius:13px; }
+.stat span { color:var(--muted); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.7px; }
+.stat strong { display:block; margin-top:8px; font-size:24px; }
+.panel { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 17px; border-bottom:1px solid var(--line); }
+.panel-head h2 { margin:0; font-size:16px; }
+.filters { display:flex; gap:8px; }
+.filters input,.filters select { height:36px; padding:0 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th,td { padding:12px 14px; text-align:left; border-bottom:1px solid #edf1f6; white-space:nowrap; }
+th { color:var(--muted); background:#f8fafc; font-size:10px; text-transform:uppercase; letter-spacing:.5px; }
+td:last-child,th:last-child { text-align:right; }
+.status { display:inline-block; padding:5px 8px; color:#14555a; background:#e5f1ef; border-radius:999px; font-weight:800; text-transform:capitalize; }
+.empty { padding:32px; color:var(--muted); text-align:center; }
+.print-title { display:none; }
+@media (max-width:900px) { .shell{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)} aside{display:none} main{padding:22px 16px}.topbar{align-items:flex-start}.panel-head{align-items:flex-start;flex-direction:column} }
+@media print {
+  body { background:#fff; }
+  .shell { display:block; }
+  aside,.topbar .actions,.filters { display:none !important; }
+  main { padding:0; }
+  .print-title { display:block; margin-bottom:12px; }
+  .stats { grid-template-columns:repeat(4,1fr); margin:12px 0; }
+  .panel { border:0; }
+  .panel-head { padding:8px 0; }
+  table { font-size:10px; }
+}
+
+body { --partner-accent:#176b70; --partner-accent-dark:#10545b; --partner-pale:#e5f1ef; --partner-cover:none; }
+aside { background:linear-gradient(180deg,#fff 0%,var(--partner-pale) 140%); }
+nav a.active { background:var(--partner-accent); }
+.action.primary { background:var(--partner-accent); border-color:var(--partner-accent-dark); color:#fff; }
+.stat { position:relative; overflow:hidden; }
+.stat::after { content:""; position:absolute; right:-18px; bottom:-22px; width:70px; height:70px; background:var(--partner-pale); border-radius:50%; }
+.status { color:var(--partner-accent-dark); background:var(--partner-pale); }
+.partner-hero { display:grid; grid-template-columns:minmax(0,1fr) 220px; align-items:end; min-height:170px; margin-bottom:18px; overflow:hidden; color:#fff; background-image:linear-gradient(90deg,rgba(3,15,38,.88),rgba(3,15,38,.18)),var(--partner-cover); background-size:cover; background-position:center; border-radius:16px; box-shadow:0 12px 28px rgba(23,35,58,.14); }
+.partner-hero-copy { padding:24px 28px; }
+.partner-hero-copy span { color:#ffd163; font-size:10px; font-weight:850; letter-spacing:1.2px; text-transform:uppercase; }
+.partner-hero-copy h2 { margin:7px 0 6px; font-size:25px; }
+.partner-hero-copy p { max-width:580px; margin:0; color:#eef4ff; font-size:12px; line-height:1.55; }
+.partner-hero-mark { align-self:start; justify-self:end; margin:18px; padding:7px 10px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:10px; font-weight:800; backdrop-filter:blur(5px); }
+
+body[data-partner-slug="jolo-fast-ferry"] { --partner-accent:#153a72; --partner-accent-dark:#0b2349; --partner-pale:#e8effa; --partner-cover:url("../assets/images/transport-1.jpg"); }
+body[data-partner-slug="jolo-fast-ferry"] .shell { grid-template-columns:220px 1fr; }
+body[data-partner-slug="jolo-fast-ferry"] main { background:linear-gradient(135deg,#f4f7fb,#eaf1fb); }
+
+body[data-partner-slug="sulu-bay-hotel"] { --partner-accent:#176b70; --partner-accent-dark:#10545b; --partner-pale:#e5f1ef; --partner-cover:url("../assets/images/hotel-1.jpg"); }
+body[data-partner-slug="sulu-bay-hotel"] .shell { grid-template-columns:280px 1fr; }
+body[data-partner-slug="sulu-bay-hotel"] .stats { grid-template-columns:1.25fr 1fr 1fr 1fr; }
+body[data-partner-slug="sulu-bay-hotel"] .partner-hero { border-radius:6px 28px 28px 6px; }
+
+body[data-partner-slug="bud-bongao-stays"] { --partner-accent:#3f704f; --partner-accent-dark:#294c36; --partner-pale:#e6efe8; --partner-cover:url("../assets/images/hotel-2.jpg"); }
+body[data-partner-slug="bud-bongao-stays"] main { background:#f7f8f3; }
+body[data-partner-slug="bud-bongao-stays"] .partner-hero { grid-template-columns:minmax(0,1fr) 300px; border:5px solid #fff; }
+
+body[data-partner-slug="peaceful-garden-venue"] { --partner-accent:#75518b; --partner-accent-dark:#50345f; --partner-pale:#f0e8f5; --partner-cover:url("../assets/images/venue-1.jpg"); }
+body[data-partner-slug="peaceful-garden-venue"] .shell { grid-template-columns:260px 1fr; }
+body[data-partner-slug="peaceful-garden-venue"] .partner-hero { border-radius:28px 28px 8px 8px; }
+
+body[data-partner-slug="sulu-rides"] { --partner-accent:#287b50; --partner-accent-dark:#18583a; --partner-pale:#e5f2ea; --partner-cover:url("../assets/images/rental-1.jpg"); }
+body[data-partner-slug="sulu-rides"] .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+body[data-partner-slug="sulu-rides"] .partner-hero { min-height:190px; clip-path:polygon(0 0,96% 0,100% 100%,0 100%); }
+
+body[data-partner-slug="island-table-catering"] { --partner-accent:#9a5938; --partner-accent-dark:#704027; --partner-pale:#f4e9e2; --partner-cover:url("../assets/images/catering-1.jpg"); }
+body[data-partner-slug="island-table-catering"] main { background:#fbf8f5; }
+body[data-partner-slug="island-table-catering"] .partner-hero { grid-template-columns:1fr 1fr; border-radius:36px 10px 36px 10px; }
+
+@media (max-width:900px) {
+  .partner-hero { grid-template-columns:1fr; }
+  .partner-hero-mark { display:none; }
+  body[data-partner-slug="jolo-fast-ferry"] .shell,body[data-partner-slug="sulu-bay-hotel"] .shell,body[data-partner-slug="peaceful-garden-venue"] .shell { grid-template-columns:1fr; }
+  body[data-partner-slug="sulu-rides"] .stats,body[data-partner-slug="sulu-bay-hotel"] .stats { grid-template-columns:repeat(2,1fr); }
+}

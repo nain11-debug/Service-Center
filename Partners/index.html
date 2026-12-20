@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partner Login — Sulu Booking Hub</title>
+  <style>
+    :root { color-scheme:light; --ink:#17233a; --muted:#64748b; --line:#dde5ef; --green:#176b70; --canvas:#f1f5f7; --gold:#ffc43d; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); background:linear-gradient(120deg,#edf4f3 0%,#f7f9fb 58%,#e8eef7 100%); font-family:Inter,Segoe UI,Arial,sans-serif; }
+    button,input,select { font:inherit; }
+    .portal { display:grid; grid-template-columns:minmax(280px,46%) 1fr; min-height:100vh; }
+    .visual { position:relative; display:flex; align-items:flex-end; overflow:hidden; padding:44px; color:#fff; background:linear-gradient(90deg,rgba(8,35,53,.92),rgba(8,35,53,.25)),url("../assets/images/hero.jpg") center/cover; }
+    .visual::after { position:absolute; right:-90px; top:-100px; width:330px; height:330px; content:""; border:1px solid rgba(255,255,255,.18); border-radius:50%; box-shadow:0 0 0 38px rgba(255,255,255,.05),0 0 0 76px rgba(255,255,255,.04); }
+    .visual-copy { position:relative; z-index:1; max-width:480px; }
+    .visual-copy span { color:#ffd163; font-size:10px; font-weight:850; letter-spacing:1.5px; text-transform:uppercase; }
+    .visual-copy h1 { margin:10px 0 8px; font-size:38px; line-height:1.05; }
+    .visual-copy p { margin:0; color:#dcebea; font-size:13px; line-height:1.6; }
+    .login-side { display:grid; place-items:center; padding:32px; }
+    .login-card { width:min(100%,430px); }
+    .brand { display:flex; align-items:center; gap:11px; margin-bottom:32px; font-weight:800; }
+    .brand img { width:42px; height:42px; object-fit:contain; }
+    h2 { margin:0; font-size:28px; }
+    .intro { margin:8px 0 24px; color:var(--muted); font-size:13px; line-height:1.5; }
+    .login-form { display:grid; gap:14px; }
+    label { display:grid; gap:7px; color:#475569; font-size:11px; font-weight:750; }
+    input,select { width:100%; height:44px; padding:0 12px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:9px; outline:none; }
+    input:focus,select:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(23,107,112,.12); }
+    .submit { height:44px; margin-top:3px; color:#17233a; background:var(--gold); border:0; border-radius:9px; font-weight:850; cursor:pointer; }
+    .submit:hover { background:#efb72f; }
+    .message { min-height:18px; margin:0; color:#b42318; font-size:11px; }
+    .message.success { color:#18794e; }
+    .demo { padding:12px; color:#64748b; background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:9px; font-size:10px; line-height:1.55; }
+    .demo strong { color:var(--ink); }
+    .back { display:inline-block; margin-top:18px; color:var(--green); font-size:12px; font-weight:750; text-decoration:none; }
+    @media (max-width:760px) { .portal { grid-template-columns:1fr; } .visual { min-height:240px; padding:28px; } .visual-copy h1 { font-size:30px; } .login-side { padding:28px 20px 50px; } }
+  </style>
+</head>
+<body>
+  <div class="portal">
+    <section class="visual" aria-hidden="true">
+      <div class="visual-copy"><span>Partner access</span><h1>Manage your Sulu business</h1><p>Securely view bookings, income summaries, and downloadable partner lists.</p></div>
+    </section>
+    <main class="login-side">
+      <div class="login-card">
+        <div class="brand"><img src="../assets/images/logo.png" alt=""><span>Sulu Booking Hub</span></div>
+        <h2>Partner portal login</h2>
+        <p class="intro">Sign in to open the dashboard assigned to your business.</p>
+        <form class="login-form" id="partner-login">
+          <label for="partner-account">Business name<input id="partner-account" autocomplete="organization" placeholder="Enter your business name" required></label>
+          <label for="partner-username">Username<input id="partner-username" autocomplete="username" required></label>
+          <label for="partner-password">Password<input id="partner-password" type="password" autocomplete="current-password" required></label>
+          <p class="message" id="login-message" role="alert"></p>
+          <button class="submit" type="submit">Sign in</button>
+        </form>
+        <p class="demo"><strong>Static preview accounts:</strong><br>Enter the exact registered business name and use its partner slug as the username (for example, <strong>Sulu Rides</strong> / <strong>sulu-rides</strong>).<br>Password: <strong>Partner123!</strong><br>This static-page preview is not real server-side security.</p>
+        <a class="back" href="../index.html">← Back to Sulu Service Center</a>
+      </div>
+    </main>
+  </div>
+  <script>
+    const partners = {
+      "jolo fast ferry": { slug:"jolo-fast-ferry", page:"jolo-fast-ferry.html" },
+      "sulu bay hotel": { slug:"sulu-bay-hotel", page:"sulu-bay-hotel.html" },
+      "bud bongao stays": { slug:"bud-bongao-stays", page:"bud-bongao-stays.html" },
+      "peaceful garden venue": { slug:"peaceful-garden-venue", page:"peaceful-garden-venue.html" },
+      "sulu rides": { slug:"sulu-rides", page:"sulu-rides.html" },
+      "island table catering": { slug:"island-table-catering", page:"island-table-catering.html" }
+    };
+    const businessInput = document.getElementById("partner-account");
+    const usernameInput = document.getElementById("partner-username");
+    const message = document.getElementById("login-message");
+
+    if (new URLSearchParams(location.search).has("unauthorized")) {
+      message.textContent = "Please sign in to access that partner dashboard.";
+    }
+
+    document.getElementById("partner-login").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const businessName = businessInput.value.trim().toLowerCase().replace(/\s+/g, " ");
+      const partner = partners[businessName];
+      const username = usernameInput.value.trim();
+      const password = document.getElementById("partner-password").value;
+      if (!partner) {
+        message.textContent = "Business name not recognized.";
+        return;
+      }
+      if (username !== partner.slug || password !== "Partner123!") {
+        message.textContent = "Invalid partner username or password.";
+        return;
+      }
+      sessionStorage.setItem("suluPartnerSession", partner.slug);
+      message.className = "message success";
+      message.textContent = "Sign-in successful. Opening dashboard…";
+      window.location.href = "./" + partner.page;
+    });
+  </script>
+</body>
+</html>
