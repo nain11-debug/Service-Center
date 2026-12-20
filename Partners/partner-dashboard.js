@@ -50,7 +50,7 @@ function filteredBookings() {
   const query = document.getElementById("booking-search").value.trim().toLowerCase();
   return bookings.filter((booking) =>
     inPeriod(booking, period) &&
-    (!query || [booking.id, booking.serviceName, booking.category, booking.status].some((value) =>
+    (!query || [booking.id, booking.username, booking.user, booking.serviceName, booking.category, booking.status].some((value) =>
       String(value || "").toLowerCase().includes(query)))
   );
 }
@@ -82,6 +82,7 @@ function render() {
       "<td>" + escapeHtml(booking.serviceName || "—") + "</td>" +
       "<td>" + escapeHtml(booking.category || "—") + "</td>" +
       "<td>" + escapeHtml(formatDate(booking.createdAt)) + "</td>" +
+      "<td>" + escapeHtml(booking.username || booking.user || "—") + "</td>" +
       "<td>" + escapeHtml(booking.partySize || "—") + "</td>" +
       "<td><span class=\"status\">" + escapeHtml(booking.status || "confirmed") + "</span></td>" +
       "<td>" + escapeHtml(peso.format(amountFor(booking))) + "</td>";
@@ -94,12 +95,13 @@ function printableDocument() {
   const rows = filteredBookings().map((booking) =>
     "<tr><td>" + escapeHtml(booking.id || "—") + "</td><td>" + escapeHtml(booking.serviceName || "—") + "</td><td>" +
     escapeHtml(booking.category || "—") + "</td><td>" + escapeHtml(formatDate(booking.createdAt)) + "</td><td>" +
-    escapeHtml(booking.partySize || "—") + "</td><td>" + escapeHtml(booking.status || "confirmed") + "</td><td>" +
+    escapeHtml(booking.username || booking.user || "—") + "</td><td>" + escapeHtml(booking.partySize || "—") + "</td><td>" +
+    escapeHtml(booking.status || "confirmed") + "</td><td>" +
     escapeHtml(peso.format(amountFor(booking))) + "</td></tr>").join("");
   return "<html><head><meta charset=\"utf-8\"><title>" + escapeHtml(partnerName) + " Booking List</title></head>" +
     "<body><h1>Sulu Booking Hub — " + escapeHtml(partnerName) + " Booking List</h1>" +
     "<table border=\"1\" cellspacing=\"0\" cellpadding=\"6\" style=\"border-collapse:collapse;width:100%;font-family:Arial;font-size:11px\">" +
-    "<thead><tr><th>Reference</th><th>Service</th><th>Category</th><th>Date</th><th>Party</th><th>Status</th><th>Amount</th></tr></thead>" +
+    "<thead><tr><th>Reference</th><th>Service</th><th>Category</th><th>Date</th><th>Username</th><th>Party</th><th>Status</th><th>Amount</th></tr></thead>" +
     "<tbody>" + rows + "</tbody></table>" + (rows ? "" : "<p>No bookings are available.</p>") + "</body></html>";
 }
 

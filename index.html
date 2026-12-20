@@ -1426,6 +1426,7 @@
       const amount = costElement ? Number(costElement.textContent.replace(/[^\d.]/g, "")) : 0;
       const booking = {
         id: "SSC-" + Date.now().toString().slice(-8),
+        username: currentUser?.email || "",
         serviceName: detailService.name,
         category: detailService.category,
         createdAt: new Date().toISOString(),
